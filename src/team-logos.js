@@ -19,6 +19,8 @@ const logos = new Map([
   ['فلسطين', 'Palestine.jpg'],
   ['paris saint germain', 'PSG.jpg'],
   ['psg', 'PSG.jpg'],
+  ['BOTAFOGO', 'Botafogo.jpg'],
+  ['botafogo', 'Botafogo.jpg'],
 ])
 
 const normalize = (value) => String(value || '').normalize('NFC').trim().replace(/\s+/gu, ' ').toLowerCase()

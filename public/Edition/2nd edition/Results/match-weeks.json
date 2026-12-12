@@ -1,0 +1,37 @@
+{
+  "demoData": false,
+  "seasonComplete": false,
+  "weeks": [
+    {
+      "id": "GW1",
+      "label": "Matchday 1",
+      "file": "GW1.xlsx",
+      "complete": true
+    },
+    {
+      "id": "GW2",
+      "label": "Matchday 2",
+      "file": "GW2.xlsx",
+      "complete": true
+    },
+    {
+      "id": "GW3",
+      "label": "Matchday 3",
+      "file": "GW3.xlsx",
+      "complete": true
+    },
+    {
+      "id": "GW4",
+      "label": "Matchday 4",
+      "file": "GW4.xlsx",
+      "complete": true
+    },
+    {
+      "id": "GW5",
+      "label": "Matchday 5",
+      "complete": false,
+      "pendingOnly": true,
+      "status": "ongoing"
+    }
+  ]
+}

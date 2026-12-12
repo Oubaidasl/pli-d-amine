@@ -20,6 +20,10 @@ main { width: min(100% - 2rem, 69rem); margin: auto; padding: 2rem 0 clamp(2rem,
 .top-nav a, .sidebar a { color: #d9e4db; text-decoration: none; font-weight: 650; }
 .top-nav a:hover, .sidebar a:hover { color: var(--accent); }
 .top-nav a.active, .sidebar a.active { color: var(--accent); }
+.edition-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface, #1c2b21); }
+.edition-nav > span { margin-right: .2rem; color: var(--muted); font-size: .9rem; }
+.edition-nav a { padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text-color, #edf4ef); text-decoration: none; font-weight: 700; }
+.edition-nav a:hover, .edition-nav a.active { border-color: var(--accent); color: var(--accent); }
 .menu-button { width: 2.5rem; height: 2.5rem; display: grid; align-content: center; justify-items: center; gap: 4px; padding: .5rem; background: #24372a; color: #edf4ef; border: 1px solid #3b5142; }
 .menu-button span { width: 1.1rem; height: 2px; background: currentColor; border-radius: 2px; }
 .sidebar { position: fixed; z-index: 8; inset: 0 auto 0 0; width: min(18rem, 84vw); padding: 1.25rem; display: flex; flex-direction: column; gap: .35rem; background: #19251d; border-right: 1px solid var(--line); transform: translateX(-105%); transition: transform .2s ease; }
@@ -68,6 +72,7 @@ main { width: min(100% - 2rem, 69rem); margin: auto; padding: 2rem 0 clamp(2rem,
 .player-match.win { border-left-color: #48c774; background: #173323; }
 .player-match.loss { border-left-color: #ec6868; background: #351f22; }
 .player-match.draw, .player-match.pending { border-left-color: #929a95; background: #292d2b; }
+.player-match.cancelled { border-left-color: #929a95; background: #292d2b; opacity: .72; }
 .player-match-week, .player-match-outcome { color: var(--muted); font-size: .8rem; }
 .player-match-opponent { display: flex; align-items: center; gap: .4rem; }
 .player-match-opponent .club-logo { width: 1.35rem; height: 1.35rem; }
@@ -174,6 +179,8 @@ button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-rad
 .matches li > :first-child.match-team { justify-content: flex-end; }
 .matches li > :last-child.match-team { justify-content: flex-start; }
 .matches strong { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.matches li.cancelled { opacity: .62; }
+.matches li.cancelled strong { color: var(--muted); }
 .week-issues { padding-inline-start: 1.25rem; color: #ffcba7; }
 
 /* Blue palette from public/Colors/colors-visualizer-styles.css */

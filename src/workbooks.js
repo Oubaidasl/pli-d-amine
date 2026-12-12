@@ -49,7 +49,7 @@ export function parseRoster(buffer) {
   return roster
 }
 
-export function parseWeek(buffer, week, roster) {
+export function parseWeek(buffer, week, roster, cancelledTeams = new Set()) {
   const workbook = openWorkbook(buffer)
   if (text(workbook.Sheets.Matchweek?.B2?.v) !== week.id) {
     throw new Error(`Feuille Matchweek, ligne 2 (B2) — Identifiant attendu « ${week.id} ».`)
@@ -86,15 +86,17 @@ export function parseWeek(buffer, week, roster) {
       issues.push(`${location} — Équipe manquante ou inconnue du tournoi.`)
     } else if (home === away) {
       issues.push(`${location} — Une équipe ne peut pas jouer contre elle-même.`)
+    } else if (cancelledTeams.has(home) || cancelledTeams.has(away)) {
+      matches.push({ ...match, pending, cancelled: true })
     } else if (!pending && (blank(homeGoals) || blank(awayGoals))) {
       issues.push(`${location} — Score incomplet.`)
     } else if (!pending && ![homeGoals, awayGoals].every((goals) => Number.isSafeInteger(goals) && goals >= 0)) {
       issues.push(`${location} — Les buts doivent être des nombres entiers positifs ou nuls.`)
     } else {
-      matches.push({ ...match, pending })
+      matches.push({ ...match, pending, cancelled: false })
     }
   }
-  if (week.complete && (matches.length === 0 || matches.some((match) => match.pending) || issues.length)) {
+  if (week.complete && (matches.length === 0 || matches.some((match) => match.pending && !match.cancelled) || issues.length)) {
     issues.push(`${prefix} — Journée déclarée terminée avec des résultats manquants ou invalides.`)
   }
   return { ...week, matches, issues }

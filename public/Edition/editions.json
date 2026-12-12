@@ -1,0 +1,20 @@
+{
+  "editions": [
+    {
+      "id": "edition-1",
+      "label": "1st Edition",
+      "path": "Edition/1st edition/results",
+      "template": "GW_Template.xlsx",
+      "manifest": "match-weeks.json"
+    },
+    {
+      "id": "edition-2",
+      "label": "2nd Edition",
+      "path": "Edition/2nd edition/Results",
+      "template": "GW_Template 1.xlsx",
+      "manifest": "match-weeks.json",
+      "excludePlayers": ["YAHYA EL HAROUAL"],
+      "cancelPlayers": ["TAYEB EL BARNOUSI"]
+    }
+  ]
+}

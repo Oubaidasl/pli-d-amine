@@ -22,8 +22,8 @@ export function calculateStandings(roster, weeks) {
     points: 0, goalsFor: 0, goalsAgainst: 0, difference: 0,
   }]))
   for (const { matches } of weeks) {
-    for (const { home, away, homeGoals, awayGoals, pending } of matches) {
-      if (pending) continue
+    for (const { home, away, homeGoals, awayGoals, pending, cancelled } of matches) {
+      if (pending || cancelled) continue
       recordMatch(totals.get(home), homeGoals, awayGoals)
       recordMatch(totals.get(away), awayGoals, homeGoals)
     }
