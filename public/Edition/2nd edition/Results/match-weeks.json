@@ -43,6 +43,18 @@
       "label": "Matchday 7",
       "file": "GW7.xlsx",
       "complete": false
+    },
+    {
+      "id": "GW8",
+      "label": "Matchday 8",
+      "file": "GW8.xlsx",
+      "complete": false
+    },
+    {
+      "id": "GW9",
+      "label": "Matchday 9",
+      "file": "GW9.xlsx",
+      "complete": false
     }
   ]
 }
