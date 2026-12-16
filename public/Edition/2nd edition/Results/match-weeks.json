@@ -29,9 +29,20 @@
     {
       "id": "GW5",
       "label": "Matchday 5",
-      "complete": false,
-      "pendingOnly": true,
-      "status": "ongoing"
+      "file": "GW5.xlsx",
+      "complete": false
+    },
+    {
+      "id": "GW6",
+      "label": "Matchday 6",
+      "file": "GW6.xlsx",
+      "complete": false
+    },
+    {
+      "id": "GW7",
+      "label": "Matchday 7",
+      "file": "GW7.xlsx",
+      "complete": false
     }
   ]
 }
